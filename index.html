@@ -42,10 +42,10 @@
   .jump { font: 600 .8rem var(--mono); letter-spacing: .06em; display: flex; gap: 26px; flex-wrap: wrap; }
   .jump a::after { content: " \2197"; color: var(--accent); }
   figure { margin: 0; position: relative; }
-  figure::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; background: var(--accent); }
   figure img { position: relative; display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover;
-               object-position: 50% 20%; border: 2px solid var(--rule); filter: saturate(.85); }
-  figcaption { position: relative; margin-top: 26px; font: .72rem/1.5 var(--mono); color: var(--soft);
+               object-position: 50% 20%; border: 2px solid var(--rule); filter: saturate(.85);
+               box-shadow: 14px 14px 0 var(--accent); }
+  figcaption { position: relative; margin-top: 32px; font: .72rem/1.5 var(--mono); color: var(--soft);
                letter-spacing: .04em; }
 
   /* spec strip */
