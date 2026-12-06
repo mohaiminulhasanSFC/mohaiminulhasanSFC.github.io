@@ -4,302 +4,238 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Md Mohaiminul Hasan | Trustworthy AI for enterprise decision systems</title>
-<meta name="description" content="Md Mohaiminul Hasan: research and open-source tools in privacy-preserving machine learning, federated learning and explainable AI for enterprise and cloud decision systems.">
+<meta name="description" content="Md Mohaiminul Hasan: research, publications and open-source software in privacy-preserving machine learning, federated learning and explainable AI for enterprise and cloud decision systems.">
 <style>
   :root {
-    --paper: #f4efe6; --ink: #1b1a17; --soft: #6a655b; --rule: #1b1a17;
-    --hair: #cfc7b8; --accent: #b3401f; --wash: #eae3d6;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-    --mono: "Cascadia Mono", Consolas, "SF Mono", Menlo, "Courier New", monospace;
+    --bg: #ffffff; --side: #f5f6f8; --ink: #1f2328; --soft: #5b6470; --line: #d9dde3;
+    --navy: #14325c; --link: #1a4b8c;
+    --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: Consolas, "SF Mono", Menlo, monospace;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --paper: #16150f; --ink: #ece6d8; --soft: #a39c8c; --rule: #ece6d8;
-            --hair: #3a372d; --accent: #f0875f; --wash: #201e16; }
+    :root { --bg: #12161c; --side: #181d25; --ink: #e4e8ee; --soft: #9aa5b3; --line: #2c3440;
+            --navy: #a9c4ee; --link: #8fb8f2; }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 var(--serif); }
-  a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent);
-      text-decoration-thickness: 2px; text-underline-offset: 3px; }
-  a:hover { color: var(--accent); }
-  code, .mono { font-family: var(--mono); }
-  code { font-size: .82em; background: var(--wash); padding: .1em .35em; }
-  .page { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17.5px/1.7 var(--serif); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { font: .84em var(--mono); background: var(--side); border: 1px solid var(--line);
+         padding: 0 .3em; border-radius: 3px; }
 
-  /* masthead */
-  .mast { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap;
-          padding: 18px 0 14px; border-bottom: 3px solid var(--rule);
-          font: 600 .74rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-  .mast nav a { margin-left: 22px; text-decoration: none; }
-  .mast nav a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
-  .mast .id { color: var(--accent); }
+  .layout { display: grid; grid-template-columns: 310px minmax(0, 1fr); min-height: 100vh; }
 
-  /* hero */
-  .hero { display: grid; grid-template-columns: 1fr 300px; gap: 64px; padding: 64px 0 48px; align-items: end; }
-  h1 { font: 400 clamp(2.5rem, 6.4vw, 4.6rem)/1.04 var(--serif); letter-spacing: -.02em; margin: 0 0 26px; }
-  h1 em { font-style: italic; color: var(--accent); }
-  .lead { font-size: 1.22rem; max-width: 34em; margin: 0 0 30px; }
-  .jump { font: 600 .8rem var(--mono); letter-spacing: .06em; display: flex; gap: 26px; flex-wrap: wrap; }
-  .jump a::after { content: " \2197"; color: var(--accent); }
-  figure { margin: 0; position: relative; }
-  figure img { position: relative; display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover;
-               object-position: 50% 20%; border: 2px solid var(--rule); filter: saturate(.85);
-               box-shadow: 14px 14px 0 var(--accent); }
-  figcaption { position: relative; margin-top: 32px; font: .72rem/1.5 var(--mono); color: var(--soft);
-               letter-spacing: .04em; }
+  /* sidebar */
+  aside { background: var(--side); border-right: 1px solid var(--line); padding: 44px 34px;
+          position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  aside img { display: block; width: 190px; height: 190px; object-fit: cover; object-position: 50% 20%;
+              border-radius: 4px; border: 1px solid var(--line); margin-bottom: 22px; }
+  aside h1 { font: 600 1.55rem/1.25 var(--serif); margin: 0 0 6px; color: var(--navy); }
+  aside .role { font: .92rem/1.5 var(--sans); color: var(--soft); margin: 0 0 24px; }
+  aside h2 { font: 600 .72rem var(--sans); letter-spacing: .12em; text-transform: uppercase;
+             color: var(--soft); margin: 26px 0 8px; }
+  aside ul { list-style: none; margin: 0; padding: 0; font: .93rem/1.9 var(--sans); }
+  aside .ext a::after { content: " \2197"; font-size: .85em; }
 
-  /* spec strip */
-  .spec { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule);
-          border-bottom: 1px solid var(--rule); }
-  .spec div { padding: 18px 20px 16px 0; }
-  .spec div + div { padding-left: 20px; border-left: 1px solid var(--hair); }
-  .spec b { display: block; font: 400 2.4rem/1 var(--serif); }
-  .spec span { font: .72rem/1.5 var(--mono); color: var(--soft); letter-spacing: .04em; text-transform: uppercase; }
+  /* main */
+  main { padding: 52px 64px 40px; max-width: 900px; }
+  section { padding-bottom: 14px; margin-bottom: 38px; }
+  main h2 { font: 600 1.02rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--navy);
+            margin: 0 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--navy); }
+  main h3 { font: 600 1.14rem/1.4 var(--serif); margin: 0 0 4px; }
+  p { margin: 0 0 14px; }
+  .lede { font-size: 1.13rem; }
+  .meta { font: .86rem var(--sans); color: var(--soft); }
 
-  /* sections */
-  section { display: grid; grid-template-columns: 190px 1fr; gap: 40px; padding: 60px 0;
-            border-bottom: 1px solid var(--hair); }
-  .label { font: 600 .74rem/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; position: sticky;
-           top: 20px; align-self: start; }
-  .label b { display: block; font: 400 3.2rem/1 var(--serif); color: var(--accent); letter-spacing: -.02em;
-             margin-bottom: 8px; }
-  h2 { font: 400 2rem/1.15 var(--serif); letter-spacing: -.01em; margin: 0 0 12px; }
-  .note { color: var(--soft); max-width: 40em; margin: 0 0 30px; }
+  .interests { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; font: .88rem var(--sans); }
+  .interests li { border: 1px solid var(--line); border-radius: 3px; padding: 3px 10px; background: var(--side); }
 
-  .lines { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 2px solid var(--rule); }
-  .line { padding: 22px 28px 6px 0; }
-  .line + .line { padding-left: 28px; border-left: 1px solid var(--hair); }
-  .when { font: 600 .72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-  .line h3 { font: 400 1.4rem/1.25 var(--serif); margin: 8px 0 12px; }
-  .line p { margin: 0 0 12px; font-size: 1rem; }
-  .line .mono { font-size: .8rem; }
-  .line .mono a + a { margin-left: 16px; }
+  .entry { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .entry:first-of-type { padding-top: 0; }
+  .entry:last-of-type { border-bottom: 0; }
+  .entry p { margin: 6px 0 0; font-size: 1rem; }
 
-  /* pipeline */
-  .pipe { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 34px; border: 2px solid var(--rule); }
-  .pipe div { padding: 14px 16px; position: relative; font: .78rem/1.5 var(--mono); color: var(--soft); }
-  .pipe div + div { border-left: 2px solid var(--rule); }
-  .pipe b { display: block; color: var(--ink); font: 400 1.05rem/1.3 var(--serif); margin-bottom: 4px; }
-  .pipe i { font-style: normal; color: var(--accent); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+  caption { caption-side: bottom; text-align: left; padding-top: 12px; }
+  th { font: 600 .74rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--soft);
+       text-align: left; padding: 0 14px 8px 0; border-bottom: 1px solid var(--ink); }
+  td { vertical-align: top; padding: 13px 14px 13px 0; border-bottom: 1px solid var(--line); }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  td:last-child, th:last-child { padding-right: 0; white-space: nowrap; font: .88rem/1.9 var(--sans); }
 
-  /* ledger */
-  .ledger { width: 100%; border-collapse: collapse; }
-  .ledger th { font: 600 .7rem var(--mono); letter-spacing: .12em; text-transform: uppercase; text-align: left;
-               padding: 0 16px 10px 0; border-bottom: 2px solid var(--rule); color: var(--soft); }
-  .ledger td { vertical-align: top; padding: 20px 16px 20px 0; border-bottom: 1px solid var(--hair); }
-  .ledger tr:hover td { background: var(--wash); }
-  .ledger .n { font: .8rem var(--mono); color: var(--accent); width: 44px; }
-  .ledger .name { font: 400 1.35rem/1.2 var(--serif); width: 30%; }
-  .ledger .name small { display: block; font: .95rem/1.45 var(--serif); color: var(--soft); margin-top: 6px; }
-  .ledger ul { list-style: none; margin: 0; padding: 0; font-size: .98rem; }
-  .ledger li + li { margin-top: 6px; }
-  .ledger .go { font: 600 .78rem/2 var(--mono); white-space: nowrap; text-align: right; padding-right: 0; }
-  .ledger .go a { display: block; }
+  .year { font: 600 .9rem var(--sans); color: var(--soft); margin: 22px 0 6px; }
+  .year:first-of-type { margin-top: 0; }
+  ol.pubs { margin: 0; padding-left: 2.2em; }
+  ol.pubs li { margin-bottom: 12px; padding-left: .2em; }
+  ol.pubs li::marker { font: .88rem var(--sans); color: var(--soft); }
+  .me { font-weight: 600; }
 
-  /* references */
-  ol.refs { list-style: none; margin: 0; padding: 0; counter-reset: r; border-top: 2px solid var(--rule); }
-  ol.refs li { counter-increment: r; position: relative; padding: 16px 0 16px 56px;
-               border-bottom: 1px solid var(--hair); font-size: 1rem; }
-  ol.refs li::before { content: "[" counter(r) "]"; position: absolute; left: 0; top: 18px;
-                       font: .8rem var(--mono); color: var(--accent); }
-  ol.refs .t { display: block; font-size: 1.12rem; line-height: 1.35; margin-bottom: 4px; }
-  ol.refs .m { color: var(--soft); font-size: .93rem; }
+  footer { border-top: 1px solid var(--line); padding-top: 18px; font: .84rem var(--sans); color: var(--soft); }
 
-  footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 26px 0 48px;
-           font: .72rem/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
-  footer a { margin-left: 20px; }
-
-  @media (max-width: 860px) {
-    body { font-size: 17px; }
-    .hero { grid-template-columns: 1fr; gap: 36px; padding: 40px 0; }
-    figure { max-width: 240px; }
-    .spec { grid-template-columns: 1fr 1fr; }
-    .spec div:nth-child(3) { padding-left: 0; border-left: 0; }
-    .spec div:nth-child(n+3) { border-top: 1px solid var(--hair); }
-    section { grid-template-columns: 1fr; gap: 18px; padding: 44px 0; }
-    .label { position: static; display: flex; align-items: baseline; gap: 14px; }
-    .label b { font-size: 2.2rem; margin: 0; }
-    .lines { grid-template-columns: 1fr; }
-    .line + .line { padding-left: 0; border-left: 0; border-top: 1px solid var(--hair); }
-    .pipe { grid-template-columns: 1fr 1fr; }
-    .pipe div:nth-child(3) { border-left: 0; }
-    .pipe div:nth-child(n+3) { border-top: 2px solid var(--rule); }
-    .ledger thead { display: none; }
-    .ledger td { display: block; padding: 4px 0; border: 0; width: auto !important; text-align: left !important; }
-    .ledger tr { display: block; padding: 18px 0; border-bottom: 1px solid var(--hair); }
-    .ledger .go a { display: inline; margin-right: 18px; }
-    .mast nav a { margin: 0 18px 0 0; }
-    footer a { margin: 0 20px 0 0; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line);
+            padding: 28px 24px; display: grid; grid-template-columns: 110px 1fr; column-gap: 20px; }
+    aside img { width: 110px; height: 110px; margin: 0; grid-row: span 2; }
+    aside .role { margin-bottom: 0; }
+    aside .blocks { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+    main { padding: 32px 24px; }
+    table, tbody, tr, td { display: block; }
+    thead { display: none; }
+    tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    td { border: 0; padding: 2px 0; white-space: normal !important; }
+    td:last-child a { margin-right: 14px; }
   }
 </style>
 </head>
 <body>
-<div class="page" id="top">
+<div class="layout">
 
-  <header class="mast">
-    <span>Md Mohaiminul Hasan <span class="id">/ Trustworthy AI</span></span>
-    <nav>
-      <a href="#research">Research</a>
-      <a href="#tools">Tools</a>
-      <a href="#publications">Publications</a>
-      <a href="https://scholar.google.com/citations?user=lBWo2yMAAAAJ&hl=en">Scholar</a>
-      <a href="https://github.com/mohaiminulhasanSFC">GitHub</a>
-    </nav>
-  </header>
-
-  <div class="hero">
+  <aside>
+    <img src="photo.jpg" alt="Portrait of Md Mohaiminul Hasan">
     <div>
-      <h1>AI that organizations can <em>rely on</em> with confidence.</h1>
-      <p class="lead">I apply privacy-preserving machine learning, federated learning and explainable
-        AI to enterprise and cloud-based decision systems, to strengthen data privacy, cyber
-        resilience and regulatory compliance.</p>
-      <div class="jump">
-        <a href="https://github.com/mohaiminulhasanSFC">GitHub profile</a>
-        <a href="https://scholar.google.com/citations?user=lBWo2yMAAAAJ&hl=en">Google Scholar</a>
+      <h1>Md Mohaiminul Hasan</h1>
+      <p class="role">Researcher in privacy-preserving machine learning, federated learning and explainable AI</p>
+    </div>
+    <div class="blocks">
+      <div>
+        <h2>Profiles</h2>
+        <ul class="ext">
+          <li><a href="https://scholar.google.com/citations?user=lBWo2yMAAAAJ&hl=en">Google Scholar</a></li>
+          <li><a href="https://github.com/mohaiminulhasanSFC">GitHub</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#software">Software</a></li>
+          <li><a href="#publications">Publications</a></li>
+        </ul>
       </div>
     </div>
-    <figure>
-      <img src="photo.jpg" alt="Portrait of Md Mohaiminul Hasan">
-      <figcaption>MD MOHAIMINUL HASAN<br>Researcher, trustworthy and privacy-preserving AI</figcaption>
-    </figure>
-  </div>
+  </aside>
 
-  <div class="spec">
-    <div><b>5</b><span>open-source projects</span></div>
-    <div><b>10</b><span>command-line tools</span></div>
-    <div><b>299</b><span>Scholar citations, Dec 2026</span></div>
-    <div><b>MIT</b><span>free for any use</span></div>
-  </div>
+  <main>
+    <section id="about">
+      <h2>About</h2>
+      <p class="lede">My research applies privacy-preserving machine learning, federated learning and
+        explainable AI to the design of trustworthy AI systems for enterprise and cloud-based decision
+        environments.</p>
+      <p>The aim is to strengthen data privacy, cyber resilience and regulatory compliance in the digital
+        systems that businesses and infrastructure depend on, and to support the responsible adoption
+        of AI that organizations can rely on with confidence. The work is aligned with the goals of the
+        NIST AI Risk Management Framework.</p>
+      <ul class="interests" aria-label="Research interests">
+        <li>Federated learning</li>
+        <li>Privacy-preserving machine learning</li>
+        <li>Differential privacy</li>
+        <li>Explainable AI</li>
+        <li>AI governance and compliance</li>
+        <li>Cyber-resilient decision systems</li>
+      </ul>
+    </section>
 
-  <section id="research">
-    <div class="label"><b>01</b>Research</div>
-    <div>
-      <h2>Two lines of independent research</h2>
-      <p class="note">Each is backed by working software in the next section.</p>
-      <div class="lines">
-        <div class="line">
-          <span class="when">Since October 2026</span>
-          <h3>Federated learning for privacy-preserving enterprise decision systems</h3>
-          <p>Architectures that let organizations train and improve AI models across distributed data
-            environments without centralizing sensitive information.</p>
-          <p>Addresses data-sharing risk, secure analytics and privacy protection under real
-            confidentiality, cybersecurity and regulatory constraints.</p>
-          <p class="mono">
-            <a href="https://github.com/mohaiminulhasanSFC/fedenterprise">fedenterprise</a>
-            <a href="https://github.com/mohaiminulhasanSFC/dp-guard">dp-guard</a>
-          </p>
-        </div>
-        <div class="line">
-          <span class="when">Since December 2026</span>
-          <h3>Explainable AI and compliance frameworks for cloud decision systems</h3>
-          <p>Explainable models and compliance-focused analytical frameworks for AI-assisted business
-            operations that are subject to regulatory requirements.</p>
-          <p>Addresses transparency, accountability, human oversight and regulatory readiness in
-            enterprise AI adoption.</p>
-          <p class="mono">
-            <a href="https://github.com/mohaiminulhasanSFC/xai-lens">xai-lens</a>
-            <a href="https://github.com/mohaiminulhasanSFC/compliance-kit">compliance-kit</a>
-            <a href="https://github.com/mohaiminulhasanSFC/resilience-monitor">resilience-monitor</a>
-          </p>
-        </div>
+    <section id="research">
+      <h2>Current research</h2>
+      <div class="entry">
+        <h3>Federated learning architectures for privacy-preserving enterprise decision systems</h3>
+        <div class="meta">Independent research, October 2026 to present</div>
+        <p>Architectures that allow organizations to train and improve AI models across distributed data
+          environments without centralizing sensitive information, addressing data-sharing risk, secure
+          analytics and privacy protection in enterprise decision systems.</p>
+        <p class="meta">Related software:
+          <a href="https://github.com/mohaiminulhasanSFC/fedenterprise">fedenterprise</a>,
+          <a href="https://github.com/mohaiminulhasanSFC/dp-guard">dp-guard</a></p>
       </div>
-    </div>
-  </section>
-
-  <section id="tools">
-    <div class="label"><b>02</b>Open-source tools</div>
-    <div>
-      <h2>Five projects, ten tools, one pipeline</h2>
-      <p class="note">Each project works on its own; together they cover the path from private
-        training to audited deployment. All are version 0.1.0 research software, and each README
-        states what the tool does and does not do.</p>
-
-      <div class="pipe" aria-label="How the tools fit together">
-        <div><b><i>A</i> Train privately</b>fedenterprise + dp-guard</div>
-        <div><b><i>B</i> Explain decisions</b>xai-lens</div>
-        <div><b><i>C</i> Document and audit</b>compliance-kit</div>
-        <div><b><i>D</i> Monitor in production</b>resilience-monitor</div>
+      <div class="entry">
+        <h3>Explainable AI and compliance-focused analytical frameworks for cloud-based decision systems</h3>
+        <div class="meta">Independent research, December 2026 to present</div>
+        <p>Explainable models and governance-oriented frameworks that improve transparency,
+          accountability and human oversight in AI-assisted business operations subject to regulatory
+          requirements.</p>
+        <p class="meta">Related software:
+          <a href="https://github.com/mohaiminulhasanSFC/xai-lens">xai-lens</a>,
+          <a href="https://github.com/mohaiminulhasanSFC/compliance-kit">compliance-kit</a>,
+          <a href="https://github.com/mohaiminulhasanSFC/resilience-monitor">resilience-monitor</a></p>
       </div>
+    </section>
 
-      <table class="ledger">
-        <thead><tr><th></th><th>Project</th><th>Tools</th><th></th></tr></thead>
+    <section id="software">
+      <h2>Research software</h2>
+      <p>Five open-source Python packages (MIT license) comprising ten command-line tools. Each package
+        is usable on its own; together they cover private training, explanation, audit and monitoring.</p>
+      <table>
+        <thead><tr><th>Package</th><th>Tools and purpose</th><th>Links</th></tr></thead>
         <tbody>
-          <tr>
-            <td class="n">01</td>
-            <td class="name">fedenterprise<small>Train a shared model across organizations without pooling their records.</small></td>
-            <td><ul><li><code>fedsim</code> federated training simulator</li>
-                    <li><code>secagg</code> secure aggregation of updates</li></ul></td>
-            <td class="go"><a href="https://github.com/mohaiminulhasanSFC/fedenterprise">Repository</a>
-                <a href="https://github.com/mohaiminulhasanSFC/fedenterprise/releases/tag/v0.1.0">v0.1.0</a></td>
-          </tr>
-          <tr>
-            <td class="n">02</td>
-            <td class="name">dp-guard<small>Release statistics with a privacy guarantee and never exceed the agreed budget.</small></td>
-            <td><ul><li><code>dp-release</code> differentially private statistics</li>
-                    <li><code>dp-budget</code> privacy budget ledger</li></ul></td>
-            <td class="go"><a href="https://github.com/mohaiminulhasanSFC/dp-guard">Repository</a>
-                <a href="https://github.com/mohaiminulhasanSFC/dp-guard/releases/tag/v0.1.0">v0.1.0</a></td>
-          </tr>
-          <tr>
-            <td class="n">03</td>
-            <td class="name">xai-lens<small>Explanations of automated decisions that a reviewer or auditor can read.</small></td>
-            <td><ul><li><code>xai-importance</code> global feature importance</li>
-                    <li><code>xai-reasons</code> per-decision reason codes</li></ul></td>
-            <td class="go"><a href="https://github.com/mohaiminulhasanSFC/xai-lens">Repository</a>
-                <a href="https://github.com/mohaiminulhasanSFC/xai-lens/releases/tag/v0.1.0">v0.1.0</a></td>
-          </tr>
-          <tr>
-            <td class="n">04</td>
-            <td class="name">compliance-kit<small>Governance paperwork generated from data instead of written by hand.</small></td>
-            <td><ul><li><code>fairaudit</code> group fairness audit</li>
-                    <li><code>modelcard</code> NIST AI RMF-structured model card</li></ul></td>
-            <td class="go"><a href="https://github.com/mohaiminulhasanSFC/compliance-kit">Repository</a>
-                <a href="https://github.com/mohaiminulhasanSFC/compliance-kit/releases/tag/v0.1.0">v0.1.0</a></td>
-          </tr>
-          <tr>
-            <td class="n">05</td>
-            <td class="name">resilience-monitor<small>Keep a deployed decision system trustworthy after launch.</small></td>
-            <td><ul><li><code>driftwatch</code> data drift detection</li>
-                    <li><code>auditchain</code> tamper-evident decision log</li></ul></td>
-            <td class="go"><a href="https://github.com/mohaiminulhasanSFC/resilience-monitor">Repository</a>
-                <a href="https://github.com/mohaiminulhasanSFC/resilience-monitor/releases/tag/v0.1.0">v0.1.0</a></td>
-          </tr>
+          <tr><td>fedenterprise</td>
+              <td><code>fedsim</code> federated training simulator; <code>secagg</code> secure aggregation of client updates.</td>
+              <td><a href="https://github.com/mohaiminulhasanSFC/fedenterprise">Code</a> &middot;
+                  <a href="https://github.com/mohaiminulhasanSFC/fedenterprise/releases/tag/v0.1.0">v0.1.0</a></td></tr>
+          <tr><td>dp-guard</td>
+              <td><code>dp-release</code> differentially private statistics; <code>dp-budget</code> privacy budget ledger and accountant.</td>
+              <td><a href="https://github.com/mohaiminulhasanSFC/dp-guard">Code</a> &middot;
+                  <a href="https://github.com/mohaiminulhasanSFC/dp-guard/releases/tag/v0.1.0">v0.1.0</a></td></tr>
+          <tr><td>xai-lens</td>
+              <td><code>xai-importance</code> permutation feature importance; <code>xai-reasons</code> Shapley-based reason codes for single decisions.</td>
+              <td><a href="https://github.com/mohaiminulhasanSFC/xai-lens">Code</a> &middot;
+                  <a href="https://github.com/mohaiminulhasanSFC/xai-lens/releases/tag/v0.1.0">v0.1.0</a></td></tr>
+          <tr><td>compliance-kit</td>
+              <td><code>fairaudit</code> group fairness audit; <code>modelcard</code> model cards structured by the NIST AI RMF functions.</td>
+              <td><a href="https://github.com/mohaiminulhasanSFC/compliance-kit">Code</a> &middot;
+                  <a href="https://github.com/mohaiminulhasanSFC/compliance-kit/releases/tag/v0.1.0">v0.1.0</a></td></tr>
+          <tr><td>resilience-monitor</td>
+              <td><code>driftwatch</code> data drift detection; <code>auditchain</code> tamper-evident log of decisions and human oversight.</td>
+              <td><a href="https://github.com/mohaiminulhasanSFC/resilience-monitor">Code</a> &middot;
+                  <a href="https://github.com/mohaiminulhasanSFC/resilience-monitor/releases/tag/v0.1.0">v0.1.0</a></td></tr>
         </tbody>
+        <caption class="meta">All packages are version 0.1.0 research software; each README documents scope and limitations.</caption>
       </table>
-    </div>
-  </section>
+    </section>
 
-  <section id="publications">
-    <div class="label"><b>03</b>Publications</div>
-    <div>
+    <section id="publications">
       <h2>Selected publications</h2>
-      <p class="note">The full list, with current citation counts, is on
-        <a href="https://scholar.google.com/citations?user=lBWo2yMAAAAJ&hl=en">Google Scholar</a>.</p>
-      <ol class="refs">
-        <li><span class="t">Federated learning models for privacy-preserving AI in enterprise decision systems</span>
-          <span class="m">M. M. Hasan. <em>International Journal of Business and Economics Insights</em>, 5(3), 238-269, 2025.</span></li>
-        <li><span class="t">High-performance computing architectures for training large-scale transformer models in cyber-resilient applications</span>
-          <span class="m">M. M. Hasan, M. M. Islam. <em>ASRC Procedia: Global Perspectives in Science and Scholarship</em>, 2(1), 193-226, 2022.</span></li>
-        <li><span class="t">Explainable AI (XAI) models for cloud-based business intelligence: Ensuring compliance and secure decision-making</span>
-          <span class="m">M. M. Islam, M. M. Hasan. <em>American Journal of Interdisciplinary Studies</em>, 4(03), 208-249, 2023.</span></li>
-        <li><span class="t">Human-AI collaboration in software design: A framework for efficient co-creation</span>
-          <span class="m">M. M. Hasan, J. B. Mirza, R. Paul, M. R. Hasan, A. Hassan, M. N. Khan, M. A. Islam. <em>AIJMR - Advanced International Journal of Multidisciplinary Research</em>, 3(1), 2025.</span></li>
-        <li><span class="t">Deep learning and graph neural networks for real-time cybersecurity threat detection</span>
-          <span class="m">M. M. Hasan, A. M. Nijhum. <em>Review of Applied Science and Technology</em>, 3(01), 106-142, 2024.</span></li>
-        <li><span class="t">Reinforcement learning approaches to optimize IT service management under data security constraints</span>
-          <span class="m">M. M. Hasan, M. M. Islam. <em>American Journal of Scholarly Research and Innovation</em>, 2(02), 373-414, 2023.</span></li>
-      </ol>
-    </div>
-  </section>
+      <p class="meta">Full list and citation metrics:
+        <a href="https://scholar.google.com/citations?user=lBWo2yMAAAAJ&hl=en">Google Scholar</a>
+        (299 citations, h-index 7, as of December 2026).</p>
 
-  <footer>
-    <span>&copy; 2026 Md Mohaiminul Hasan</span>
-    <span>
-      <a href="https://scholar.google.com/citations?user=lBWo2yMAAAAJ&hl=en">Google Scholar</a>
-      <a href="https://github.com/mohaiminulhasanSFC">GitHub</a>
-      <a href="#top">Top</a>
-    </span>
-  </footer>
+      <div class="year">2025</div>
+      <ol class="pubs">
+        <li><span class="me">Hasan, M. M.</span> Federated learning models for privacy-preserving AI in
+          enterprise decision systems. <em>International Journal of Business and Economics Insights</em>,
+          5(3), 238-269.</li>
+        <li><span class="me">Hasan, M. M.</span>, Mirza, J. B., Paul, R., Hasan, M. R., Hassan, A., Khan, M. N.,
+          &amp; Islam, M. A. Human-AI collaboration in software design: A framework for efficient
+          co-creation. <em>AIJMR - Advanced International Journal of Multidisciplinary Research</em>, 3(1).</li>
+      </ol>
+      <div class="year">2024</div>
+      <ol class="pubs" start="3">
+        <li><span class="me">Hasan, M. M.</span>, &amp; Nijhum, A. M. Deep learning and graph neural networks for
+          real-time cybersecurity threat detection. <em>Review of Applied Science and Technology</em>,
+          3(01), 106-142.</li>
+      </ol>
+      <div class="year">2023</div>
+      <ol class="pubs" start="4">
+        <li>Islam, M. M., &amp; <span class="me">Hasan, M. M.</span> Explainable AI (XAI) models for cloud-based
+          business intelligence: Ensuring compliance and secure decision-making.
+          <em>American Journal of Interdisciplinary Studies</em>, 4(03), 208-249.</li>
+        <li><span class="me">Hasan, M. M.</span>, &amp; Islam, M. M. Reinforcement learning approaches to optimize
+          IT service management under data security constraints.
+          <em>American Journal of Scholarly Research and Innovation</em>, 2(02), 373-414.</li>
+      </ol>
+      <div class="year">2022</div>
+      <ol class="pubs" start="6">
+        <li><span class="me">Hasan, M. M.</span>, &amp; Islam, M. M. High-performance computing architectures for
+          training large-scale transformer models in cyber-resilient applications.
+          <em>ASRC Procedia: Global Perspectives in Science and Scholarship</em>, 2(1), 193-226.</li>
+      </ol>
+    </section>
+
+    <footer>&copy; 2026 Md Mohaiminul Hasan. Last updated December 2026.</footer>
+  </main>
 </div>
 </body>
 </html>
